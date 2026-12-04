@@ -1,0 +1,260 @@
+<style>
+  :root {
+    --brand-primary: #15803D;
+    --brand-primary-hover: #166534;
+    --brand-accent: #10B981;
+    --brand-bright: #22C55E;
+    --brand-soft: #ECFDF5;
+    --brand-plane-1: #DCFCE7;
+    --brand-plane-1-stroke: #16A34A;
+    --brand-plane-2: #D1FAE5;
+    --brand-plane-2-stroke: #059669;
+    --brand-pill-bg: #E6F4EA;
+    --speed-flow: 2.6s;
+    --speed-flow-slow: 3.8s;
+    --speed-pulse: 2.8s;
+  }
+  .dot-grid {
+    background-image: radial-gradient(#D1D5DB 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  @keyframes flow {
+    0% { stroke-dashoffset: 64; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.92); opacity: 0.55; }
+    70%, 100% { transform: scale(1.42); opacity: 0; }
+  }
+  @keyframes status-blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.88); }
+  }
+  .animate-flow {
+    stroke-dasharray: 10 22;
+    animation: flow var(--speed-flow) linear infinite;
+  }
+  .animate-flow-slow {
+    stroke-dasharray: 8 24;
+    animation: flow var(--speed-flow-slow) linear infinite;
+  }
+  .pulse-ring {
+    transform-origin: 309px 180px;
+    animation: pulse-ring var(--speed-pulse) cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+  .status-dot-pulse {
+    animation: status-blink 2.2s ease-in-out infinite;
+  }
+  .brand-btn-primary {
+    background-color: var(--brand-primary);
+    transition: background-color 0.2s ease;
+  }
+  .brand-btn-primary:hover {
+    background-color: var(--brand-primary-hover);
+  }
+</style>
+
+<main>
+<section class="bg-white pt-14 pb-16 lg:pt-24 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column (50%) -->
+          <div class="lg:col-span-6 space-y-7">
+            <!-- Soft Mint Pill Badge -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-200/70 transition-colors" style="background-color: var(--brand-soft); color: var(--brand-primary);">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--brand-accent);"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: var(--brand-accent);"></span>
+              </span>
+              <span class="font-mono text-[12px] font-medium tracking-tight">
+                Дигитално счетоводство и данъчна сигурност
+              </span>
+            </div>
+
+            <!-- Editorial Headline -->
+            <h1 class="font-display font-bold text-[40px] sm:text-[52px] lg:text-[56px] leading-[1.07] text-[#111827] tracking-tightDisplay">
+              Даваме зелена светлина на вашия бизнес.
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-[17px] sm:text-[18px] leading-[1.65] text-[#4B5563] max-w-xl">
+              Безхартиено счетоводство в реално време, проактивна данъчна оптимизация и персонален счетоводител — обединени в подредена дигитална система за модерни компании.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <button type="button" onclick="openConsultModal()" class="brand-btn-primary text-white text-[15px] font-medium px-7 py-3.5 rounded-full shadow-sm">
+                Запази консултация
+              </button>
+              <a href="#customization-bar" class="bg-white hover:bg-[#F9FAFB] text-[#111827] border border-[#E5E7EB] text-[15px] font-medium px-7 py-3.5 rounded-full transition-colors">
+                Виж процеса
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column (50%): Abstract Green Vector Visualization -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-[24px] border border-[#E5E7EB] bg-white dot-grid p-5 sm:p-8 overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+
+              <!-- Floating Monospace Data Pill 1 (Top Left) -->
+              <div class="inline-flex sm:absolute sm:top-5 sm:left-5 z-10 items-center gap-2 bg-white/95 backdrop-blur-sm border border-[#E5E7EB] rounded-full px-3 py-1 mb-3 sm:mb-0 shadow-xs">
+                <span class="font-mono text-[11px] font-medium text-[#4B5563]">ДОКУМЕНТИ:</span>
+                <span class="font-mono text-[11px] font-semibold text-[#111827] tabular-nums">100% ОНЛАЙН</span>
+              </div>
+
+              <!-- Floating Monospace Data Pill 2 (Top Right) -->
+              <div class="inline-flex sm:absolute sm:top-5 sm:right-5 z-10 items-center gap-2 bg-white/95 backdrop-blur-sm border border-[#E5E7EB] rounded-full px-3 py-1 ml-2 sm:ml-0 mb-3 sm:mb-0 shadow-xs">
+                <span class="w-2 h-2 rounded-full status-dot-pulse" style="background-color: var(--brand-accent);"></span>
+                <span class="font-mono text-[11px] font-medium text-[#111827]">НАП / ДДС: СИНХРОН</span>
+              </div>
+
+              <!-- Bespoke Inline SVG Abstract Convergence Schematic -->
+              <svg id="green-convergence-svg" viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block" role="img" aria-label="Анимирана визуализация на дигитален счетоводен поток">
+                <defs>
+                  <!-- Soft Glow Filter for Moving Data Packets -->
+                  <filter id="greenGlow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>
+                    <feMerge>
+                      <feMergeNode in="blur"></feMergeNode>
+                      <feMergeNode in="SourceGraphic"></feMergeNode>
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Subtle Horizontal Coordinate Guides -->
+                <line x1="20" y1="80" x2="540" y2="80" stroke="#F1F5F3" stroke-width="1"></line>
+                <line x1="20" y1="180" x2="540" y2="180" stroke="#F1F5F3" stroke-width="1"></line>
+                <line x1="20" y1="280" x2="540" y2="280" stroke="#F1F5F3" stroke-width="1"></line>
+
+                <!-- Layered Translucent Pastel Green Geometric Planes (Center Processing) -->
+                <rect x="205" y="68" width="128" height="224" rx="18" fill="var(--brand-plane-1)" fill-opacity="0.65" stroke="var(--brand-plane-1-stroke)" stroke-opacity="0.25" stroke-width="1"></rect>
+                <rect x="232" y="96" width="128" height="168" rx="16" fill="var(--brand-plane-2)" fill-opacity="0.72" stroke="var(--brand-plane-2-stroke)" stroke-opacity="0.28" stroke-width="1"></rect>
+                <rect x="256" y="122" width="106" height="116" rx="14" fill="#FFFFFF" fill-opacity="0.95" stroke="#D1D5DB" stroke-width="1.25"></rect>
+
+                <!-- Static Base Bezier Trajectories (Left Inputs -> Center) -->
+                <path id="path-in-1" d="M 102 86 C 168 86, 182 156, 256 156" stroke="#E2E8E5" stroke-width="1.5"></path>
+                <path id="path-in-2" d="M 102 148 C 168 148, 188 172, 256 172" stroke="#E2E8E5" stroke-width="1.5"></path>
+                <path id="path-in-3" d="M 102 212 C 168 212, 188 188, 256 188" stroke="#E2E8E5" stroke-width="1.5"></path>
+                <path id="path-in-4" d="M 102 274 C 168 274, 182 204, 256 204" stroke="#E2E8E5" stroke-width="1.5"></path>
+
+                <!-- Animated Green Data Flow Trajectories -->
+                <path d="M 102 86 C 168 86, 182 156, 256 156" stroke="var(--brand-primary)" stroke-width="1.85" stroke-linecap="round" class="animate-flow"></path>
+                <path d="M 102 148 C 168 148, 188 172, 256 172" stroke="var(--brand-accent)" stroke-width="1.65" stroke-opacity="0.85" stroke-linecap="round" class="animate-flow-slow"></path>
+                <path d="M 102 212 C 168 212, 188 188, 256 188" stroke="var(--brand-bright)" stroke-width="1.85" stroke-linecap="round" class="animate-flow"></path>
+                <path d="M 102 274 C 168 274, 182 204, 256 204" stroke="var(--brand-primary)" stroke-width="1.65" stroke-opacity="0.7" stroke-linecap="round" class="animate-flow-slow"></path>
+
+                <!-- Moving Glowing Data Packets along Input Trajectories -->
+                <circle r="3.2" fill="var(--brand-accent)" filter="url(#greenGlow)">
+                  <animateMotion class="svg-packet-fast" dur="2.8s" repeatCount="indefinite" begin="0s">
+                    <mpath href="#path-in-1"></mpath>
+                  </animateMotion>
+                </circle>
+                <circle r="2.8" fill="var(--brand-primary)" filter="url(#greenGlow)">
+                  <animateMotion class="svg-packet-slow" dur="3.8s" repeatCount="indefinite" begin="0.9s">
+                    <mpath href="#path-in-2"></mpath>
+                  </animateMotion>
+                </circle>
+                <circle r="3.2" fill="var(--brand-bright)" filter="url(#greenGlow)">
+                  <animateMotion class="svg-packet-fast" dur="2.8s" repeatCount="indefinite" begin="0.4s">
+                    <mpath href="#path-in-3"></mpath>
+                  </animateMotion>
+                </circle>
+                <circle r="2.8" fill="var(--brand-accent)" filter="url(#greenGlow)">
+                  <animateMotion class="svg-packet-slow" dur="3.8s" repeatCount="indefinite" begin="1.5s">
+                    <mpath href="#path-in-4"></mpath>
+                  </animateMotion>
+                </circle>
+
+                <!-- Static Base Output Trajectories (Center -> Right Ledger) -->
+                <path id="path-out-1" d="M 362 162 L 424 162" stroke="#E2E8E5" stroke-width="1.5"></path>
+                <path id="path-out-2" d="M 362 180 L 424 180" stroke="#E2E8E5" stroke-width="1.5"></path>
+                <path id="path-out-3" d="M 362 198 L 424 198" stroke="#E2E8E5" stroke-width="1.5"></path>
+
+                <!-- Animated Output Trajectories -->
+                <path d="M 362 162 L 424 162" stroke="var(--brand-primary)" stroke-width="1.85" stroke-linecap="round" class="animate-flow"></path>
+                <path d="M 362 180 L 424 180" stroke="var(--brand-accent)" stroke-width="1.85" stroke-linecap="round" class="animate-flow-slow"></path>
+                <path d="M 362 198 L 424 198" stroke="var(--brand-bright)" stroke-width="1.85" stroke-linecap="round" class="animate-flow"></path>
+
+                <!-- Moving Packet on Center Output -->
+                <circle r="3" fill="var(--brand-primary)" filter="url(#greenGlow)">
+                  <animateMotion class="svg-packet-fast" dur="2.8s" repeatCount="indefinite" begin="0.2s">
+                    <mpath href="#path-out-2"></mpath>
+                  </animateMotion>
+                </circle>
+
+                <!-- Left Input Nodes (4 Financial Sources) -->
+                <g>
+                  <!-- Node 1: ФАКТУРИ -->
+                  <rect x="26" y="68" width="76" height="36" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.25"></rect>
+                  <circle cx="40" cy="86" r="4" fill="var(--brand-primary)"></circle>
+                  <text x="50" y="89" fill="#374151" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">ФАКТУРИ</text>
+
+                  <!-- Node 2: БАНКА -->
+                  <rect x="26" y="130" width="76" height="36" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.25"></rect>
+                  <rect x="36" y="144" width="8" height="8" rx="2" fill="var(--brand-soft)" stroke="var(--brand-accent)" stroke-width="1.25"></rect>
+                  <text x="50" y="151" fill="#374151" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">БАНКА</text>
+
+                  <!-- Node 3: ТРЗ -->
+                  <rect x="26" y="194" width="76" height="36" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.25"></rect>
+                  <circle cx="40" cy="212" r="4" fill="var(--brand-bright)"></circle>
+                  <text x="50" y="215" fill="#374151" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">ТРЗ</text>
+
+                  <!-- Node 4: ДДС -->
+                  <rect x="26" y="256" width="76" height="36" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.25"></rect>
+                  <rect x="36" y="270" width="8" height="8" rx="2" fill="var(--brand-plane-1)" stroke="var(--brand-primary)" stroke-width="1.25"></rect>
+                  <text x="50" y="277" fill="#374151" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">ДДС</text>
+                </g>
+
+                <!-- Center Verification Core (GREEN LIGHT) -->
+                <g>
+                  <!-- Pulsing Outer Halo Ring -->
+                  <circle cx="309" cy="180" r="24" fill="none" stroke="var(--brand-accent)" stroke-width="1.5" class="pulse-ring"></circle>
+                  <!-- Core Circle -->
+                  <circle cx="309" cy="180" r="23" fill="var(--brand-soft)" stroke="var(--brand-primary)" stroke-width="1.6"></circle>
+                  <!-- Crisp Checkmark Icon -->
+                  <path d="M 300 180 L 306 186 L 319 173" stroke="var(--brand-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <!-- Monospace Core Label -->
+                  <text x="309" y="224" text-anchor="middle" fill="#4B5563" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" letter-spacing="0.04em">GREEN LIGHT</text>
+                </g>
+
+                <!-- Right Structured Precision Ledger Block -->
+                <g>
+                  <rect x="424" y="106" width="110" height="148" rx="16" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"></rect>
+                  <!-- Header Strip & Glowing Green Status Dot -->
+                  <rect x="436" y="120" width="46" height="6" rx="3" fill="var(--brand-primary)"></rect>
+                  <circle cx="516" cy="123" r="4" fill="var(--brand-accent)" class="status-dot-pulse"></circle>
+
+                  <!-- Skeleton Ledger Row 1 -->
+                  <rect x="436" y="140" width="86" height="16" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"></rect>
+                  <line x1="444" y1="148" x2="482" y2="148" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"></line>
+                  <line x1="498" y1="148" x2="514" y2="148" stroke="var(--brand-primary)" stroke-width="1.8" stroke-linecap="round"></line>
+
+                  <!-- Skeleton Ledger Row 2 -->
+                  <rect x="436" y="164" width="86" height="16" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"></rect>
+                  <line x1="444" y1="172" x2="476" y2="172" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"></line>
+                  <line x1="494" y1="172" x2="514" y2="172" stroke="var(--brand-accent)" stroke-width="1.8" stroke-linecap="round"></line>
+
+                  <!-- Skeleton Ledger Row 3 -->
+                  <rect x="436" y="188" width="86" height="16" rx="4" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"></rect>
+                  <line x1="444" y1="196" x2="486" y2="196" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"></line>
+                  <line x1="498" y1="196" x2="514" y2="196" stroke="var(--brand-bright)" stroke-width="1.8" stroke-linecap="round"></line>
+
+                  <!-- Bottom Mint Pill Badge -->
+                  <rect x="436" y="216" width="86" height="24" rx="6" fill="var(--brand-pill-bg)"></rect>
+                  <text x="479" y="231" text-anchor="middle" fill="var(--brand-primary)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">НАП ГОТОВ</text>
+                </g>
+              </svg>
+
+              <!-- Floating Monospace Data Pill 3 (Bottom Right) -->
+              <div class="inline-flex sm:absolute sm:bottom-5 sm:right-6 z-10 items-center gap-2 bg-white/95 backdrop-blur-sm border border-[#E5E7EB] rounded-full px-3.5 py-1.5 mt-3 sm:mt-0 shadow-xs">
+                <span class="font-mono text-[11px] font-medium text-[#4B5563]">СИГУРНОСТ:</span>
+                <span class="font-mono text-[11px] font-semibold tabular-nums" style="color: var(--brand-primary);">99.98%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+</main>
